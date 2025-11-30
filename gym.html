@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viora up</title>
+    <link rel="stylesheet" href="gym.css">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <h2>🍏 صحتك</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#calculator">حاسبة السعرات</a></li>
+                <li><a href="#meals">الوجبات</a></li>
+                <li><a href="#blog">المدونة</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>رحلة صحتك <span>تبدأ هنا</span></h1>
+            <p>نظام غذائي ذكي مخصص لك فقط</p>
+            <button class="cta-button" onclick="scrollToCalculator()">ابدأ الآن</button>
+        </div>
+        <div class="hero-image">
+            <img src="images/healthy-food.svg" alt="طعام صحي">
+        </div>
+    </section>
+
+    <!-- حاسبة السعرات -->
+    <section id="calculator" class="calculator">
+        <h2>احسب سعراتك الحرارية</h2>
+        <div class="calculator-form">
+            <div class="input-group">
+                <label>العمر:</label>
+                <input type="number" id="age" min="15" max="80">
+            </div>
+            <div class="input-group">
+                <label>الجنس:</label>
+                <select id="gender">
+                    <option value="male">ذكر</option>
+                    <option value="female">أنثى</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>الطول (سم):</label>
+                <input type="number" id="height">
+            </div>
+            <div class="input-group">
+                <label>الوزن (كجم):</label>
+                <input type="number" id="weight">
+            </div>
+            <div class="input-group">
+                <label>مستوى النشاط:</label>
+                <select id="activity">
+                    <option value="1.2">قليل (مكتبي)</option>
+                    <option value="1.375">خفيف (1-3 أيام/أسبوع)</option>
+                    <option value="1.55">متوسط (3-5 أيام/أسبوع)</option>
+                    <option value="1.725">عالي (6-7 أيام/أسبوع)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>الهدف:</label>
+                <select id="goal">
+                    <option value="lose">خسارة وزن</option>
+                    <option value="maintain">الحفاظ على الوزن</option>
+                    <option value="gain">زيادة وزن</option>
+                </select>
+            </div>
+            <button class="calculate-btn" onclick="calculateCalories()">احسب الآن</button>
+        </div>
+        <div id="result" class="result"></div>
+    </section>
+
+    <!-- قسم الوجبات -->
+    <section id="meals" class="meals">
+        <h2>وجبات صحية مقترحة</h2>
+        <div class="meals-grid">
+            <div class="meal-card">
+                <img src="images/breakfast.jpg" alt="فطور صحي">
+                <h3>فطور الطاقة</h3>
+                <p>شوفان + موز + لوز + عسل</p>
+                <span class="calories">350 سعرة</span>
+            </div>
+            <div class="meal-card">
+                <img src="images/lunch.jpg" alt="غداء صحي">
+                <h3>غداء متكامل</h3>
+                <p>دجاج + أرز بني + خضار سوتيه</p>
+                <span class="calories">550 سعرة</span>
+            </div>
+            <div class="meal-card">
+                <img src="images/dinner.jpg" alt="عشاء صحي">
+                <h3>عشاء خفيف</h3>
+                <p>سمك + سلطة + زيت زيتون</p>
+                <span class="calories">400 سعرة</span>
+            </div>
+        </div>
+    </section>
+
+    <script src="gym.js"></script>
+</body>
+</html>
+<!-- قسم إنشاء خطة الوجبات -->
+<section id="meal-planner" class="meal-planner">
+    <h2>📅 مولد خطة الوجبات الأسبوعية</h2>
+    <div class="planner-controls">
+        <button onclick="generateMealPlan()" class="generate-btn">🎲 إنشاء خطة جديدة</button>
+        <button onclick="saveMealPlan()" class="save-btn">💾 حفظ الخطة</button>
+    </div>
+    <div id="weekly-plan" class="weekly-plan">
+        <!-- سيتم عرض الخطة هنا -->
+    </div>
+</section>
+
+<!-- قسم قائمة التسوق -->
+<section id="shopping-list" class="shopping-list">
+    <h2>🛒 قائمة التسوق الذكية</h2>
+    <div class="shopping-controls">
+        <input type="text" id="new-item" placeholder="أضف منتج جديد...">
+        <button onclick="addShoppingItem()">➕ إضافة</button>
+    </div>
+    <div id="shopping-items" class="shopping-items">
+        <!-- عناصر قائمة التسوق -->
+    </div>
+</section>
+
+<!-- قسم التقدم والإنجازات -->
+<section id="progress" class="progress">
+    <h2>📊 تتبع تقدمك</h2>
+    <div class="progress-grid">
+        <div class="progress-card">
+            <h3>⚖️ تتبع الوزن</h3>
+            <input type="number" id="current-weight" placeholder="الوزن الحالي (كجم)">
+            <button onclick="updateWeight()">تحديث</button>
+            <div id="weight-chart" class="chart"></div>
+        </div>
+        <div class="progress-card">
+            <h3>💧 تتبع شرب الماء</h3>
+            <div class="water-tracker">
+                <div class="water-cups">
+                    <div class="cup" onclick="addWater(1)">🥛</div>
+                    <div class="cup" onclick="addWater(2)">🥛</div>
+                    <div class="cup" onclick="addWater(3)">🥛</div>
+                    <div class="cup" onclick="addWater(4)">🥛</div>
+                </div>
+                <div id="water-count">0/8 أكواب</div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- قسم النصائح اليومية -->
+<section id="daily-tips" class="daily-tips">
+    <div class="tips-header">
+        <h2>💡 نصيحة اليوم</h2>
+        <button onclick="showRandomTip()">🔄 نصيحة جديدة</button>
+    </div>
+    <div id="tip-container" class="tip-container">
+        <!-- النصيحة تظهر هنا -->
+    </div>
+    <div class="tips-archive">
+        <h3>📚 مكتبة النصائح</h3>
+        <div class="tip-categories">
+            <button onclick="showTips('weightLoss')" class="tip-category-btn">نصائح خسارة الوزن</button>
+            <button onclick="showTips('weightGain')" class="tip-category-btn">نصائح زيادة الوزن</button>
+            <button onclick="showTips('maintenance')" class="tip-category-btn">نصائح المحافظة</button>
+        </div>
+        <div id="tips-list" class="tips-list"></div>
+    </div>
+</section>
+
+<!-- المساعد الذكي -->
+<section id="ai-assistant" class="ai-assistant">
+    <h2>🤖 مساعدك الذكي للتغذية</h2>
+    <div class="chat-container">
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot-message">
+                مرحبا! أنا مساعدك الذكي للتغذية والرياضة. اسألني عن أي شيء 🍏💪
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="اكتب سؤالك هنا..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">إرسال</button>
+        </div>
+        <div class="quick-questions">
+            <h4>أسئلة سريعة:</h4>
+            <div class="quick-buttons">
+                <button onclick="askQuickQuestion('كيف أزيد وزني؟')">كيف أزيد وزني؟</button>
+                <button onclick="askQuickQuestion('ما أفضل تمارين الكارديو؟')">أفضل تمارين كارديو</button>
+                <button onclick="askQuickQuestion('كم بروتين أحتاج يومياً؟')">البروتين اليومي</button>
+                <button onclick="askQuickQuestion('كيف أحافظ على وزني؟')">نصائح المحافظة</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- سجل التمارين -->
+<section id="workout-log" class="workout-log">
+    <h2>🏋️ سجل التمارين اليومية</h2>
+    <div class="workout-form">
+        <div class="input-group">
+            <label>نوع التمرين:</label>
+            <select id="exercise-type">
+                <option value="cardio">كارديو</option>
+                <option value="strength">تمارين قوة</option>
+                <option value="flexibility">مرونة</option>
+                <option value="sports">رياضات</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>اسم التمرين:</label>
+            <input type="text" id="exercise-name" placeholder="مثل: الجري، رفع أثقال...">
+        </div>
+        <div class="input-group">
+            <label>المدة (دقائق):</label>
+            <input type="number" id="exercise-duration" placeholder="30">
+        </div>
+        <div class="input-group">
+            <label>الشدة:</label>
+            <select id="exercise-intensity">
+                <option value="low">منخفضة</option>
+                <option value="medium">متوسطة</option>
+                <option value="high">عالية</option>
+            </select>
+        </div>
+        <button onclick="addWorkout()" class="add-workout-btn">➕ إضافة التمرين</button>
+    </div>
+    <div id="workout-history" class="workout-history">
+        <h3>📊 سجل تمارينك</h3>
+        <div id="workout-list" class="workout-list"></div>
+    </div>
+</section>
+
+<!-- الإنجازات -->
+<section id="achievements" class="achievements">
+    <h2>🏆 إنجازاتك</h2>
+    <div id="achievements-grid" class="achievements-grid">
+        <!-- الإنجازات تظهر هنا -->
+    </div>
+</section>

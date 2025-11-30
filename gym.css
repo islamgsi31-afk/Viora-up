@@ -1,0 +1,733 @@
+/* الأساسيات */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* الهيدر */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo h2 {
+    color: #2d3748;
+    font-size: 1.8rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4a5568;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #667eea;
+}
+
+/* القسم الرئيسي */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8rem 5% 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.hero-content h1 span {
+    color: #f6e05e;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #e2e8f0;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background: #f6e05e;
+    color: #2d3748;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-weight: bold;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(246, 224, 94, 0.3);
+}
+
+.hero-image img {
+    max-width: 500px;
+    width: 100%;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* حاسبة السعرات */
+.calculator {
+    background: white;
+    padding: 5rem 5%;
+    margin: 2rem auto;
+    border-radius: 20px;
+    max-width: 800px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.calculator h2 {
+    text-align: center;
+    color: #2d3748;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+
+.calculator-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 0.5rem;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.input-group input,
+.input-group select {
+    padding: 0.75rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.calculate-btn {
+    grid-column: span 2;
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.calculate-btn:hover {
+    background: #5a67d8;
+}
+
+.result {
+    background: #f7fafc;
+    padding: 2rem;
+    border-radius: 10px;
+    border-right: 4px solid #667eea;
+    display: none;
+}
+
+/* قسم الوجبات */
+.meals {
+    padding: 5rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.meals h2 {
+    text-align: center;
+    color: white;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+}
+
+.meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.meal-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.meal-card:hover {
+    transform: translateY(-10px);
+}
+
+.meal-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.meal-card h3 {
+    padding: 1rem;
+    color: #2d3748;
+}
+
+.meal-card p {
+    padding: 0 1rem;
+    color: #718096;
+}
+
+.calories {
+    display: block;
+    padding: 1rem;
+    color: #667eea;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 6rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .calculator-form {
+        grid-template-columns: 1fr;
+    }
+    
+    .calculate-btn {
+        grid-column: span 1;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+}
+
+<section id="meal-planner" class="meal-planner">
+    <h2>📅 مولد خطة الوجبات الأسبوعية</h2>
+    <div class="planner-controls">
+        <button onclick="generateMealPlan()" class="generate-btn">🎲 إنشاء خطة جديدة</button>
+        <button onclick="saveMealPlan()" class="save-btn">💾 حفظ الخطة</button>
+    </div>
+    <div id="weekly-plan" class="weekly-plan">
+        <!-- سيتم عرض الخطة هنا -->
+    </div>
+</section>
+
+<!-- قسم قائمة التسوق -->
+<section id="shopping-list" class="shopping-list">
+    <h2>🛒 قائمة التسوق الذكية</h2>
+    <div class="shopping-controls">
+        <input type="text" id="new-item" placeholder="أضف منتج جديد...">
+        <button onclick="addShoppingItem()">➕ إضافة</button>
+    </div>
+    <div id="shopping-items" class="shopping-items">
+        <!-- عناصر قائمة التسوق -->
+    </div>
+</section>
+<!-- قسم إنشاء خطة الوجبات -->
+<section id="meal-planner" class="meal-planner">
+    <h2>📅 مولد خطة الوجبات الأسبوعية</h2>
+    <div class="planner-controls">
+        <button onclick="generateMealPlan()" class="generate-btn">🎲 إنشاء خطة جديدة</button>
+        <button onclick="saveMealPlan()" class="save-btn">💾 حفظ الخطة</button>
+    </div>
+    <div id="weekly-plan" class="weekly-plan">
+        <!-- سيتم عرض الخطة هنا -->
+    </div>
+</section>
+
+<!-- قسم قائمة التسوق -->
+<section id="shopping-list" class="shopping-list">
+    <h2>🛒 قائمة التسوق الذكية</h2>
+    <div class="shopping-controls">
+        <input type="text" id="new-item" placeholder="أضف منتج جديد...">
+        <button onclick="addShoppingItem()">➕ إضافة</button>
+    </div>
+    <div id="shopping-items" class="shopping-items">
+        <!-- عناصر قائمة التسوق -->
+    </div>
+</section>
+/* قسم خطة الوجبات */
+.meal-planner {
+    background: white;
+    padding: 4rem 5%;
+    margin: 2rem auto;
+    border-radius: 20px;
+    max-width: 1200px;
+}
+
+.planner-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.generate-btn, .save-btn {
+    background: #48bb78;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.3s;
+}
+
+.generate-btn:hover, .save-btn:hover {
+    transform: scale(1.05);
+}
+
+.weekly-plan {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.day-plan {
+    background: #f7fafc;
+    padding: 1.5rem;
+    border-radius: 15px;
+    border-left: 4px solid #48bb78;
+}
+
+.day-plan h4 {
+    color: #2d3748;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.meal-time {
+    margin-bottom: 1rem;
+}
+
+.meal-time h5 {
+    color: #48bb78;
+    margin-bottom: 0.5rem;
+}
+
+/* قائمة التسوق */
+.shopping-list {
+    background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+    padding: 4rem 5%;
+    margin: 2rem auto;
+    border-radius: 20px;
+    max-width: 1200px;
+}
+
+.shopping-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+.shopping-controls input {
+    padding: 0.75rem;
+    border: none;
+    border-radius: 10px;
+    width: 300px;
+    font-size: 1rem;
+}
+
+.shopping-controls button {
+    background: #2d3748;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.shopping-items {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.shopping-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.shopping-item button {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 0.25rem 0.75rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* قسم التقدم */
+.progress {
+    background: white;
+    padding: 4rem 5%;
+    margin: 2rem auto;
+    border-radius: 20px;
+    max-width: 1200px;
+}
+
+.progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.progress-card {
+    background: #f7fafc;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.water-tracker {
+    margin-top: 1rem;
+}
+
+.water-cups {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.cup {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.cup:hover {
+    transform: scale(1.2);
+}
+
+.cup.drunk {
+    opacity: 0.3;
+}
+
+#water-count {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4299e1;
+}
+
+/* تأثيرات للخطة الأسبوعية */
+.meal-planning {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* تخصيص المظهر للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .planner-controls, .shopping-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .shopping-controls input {
+        width: 100%;
+    }
+    
+    .water-cups {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* قسم النصائح */
+.daily-tips {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    padding: 4rem 5%;
+    margin: 2rem auto;
+    border-radius: 20px;
+    max-width: 1200px;
+}
+
+.tips-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.tips-header button {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.tip-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1.2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.tip-categories {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.tip-category-btn {
+    background: #48bb78;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.tips-list {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.tip-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 0.5rem;
+}
+
+/* المساعد الذكي */
+.ai-assistant {
+    background: white;
+    padding: 4rem 5%;
+    margin: 2rem auto;
+    border-radius: 20px;
+    max-width: 1200px;
+}
+
+.chat-container {
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.chat-messages {
+    height: 400px;
+    overflow-y: auto;
+    padding: 1rem;
+    background: #f7fafc;
+}
+
+.message {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    max-width: 80%;
+}
+
+.user-message {
+    background: #667eea;
+    color: white;
+    margin-left: auto;
+}
+
+.bot-message {
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+.chat-input {
+    display: flex;
+    padding: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-right: 1rem;
+}
+
+.chat-input button {
+    background: #48bb78;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.quick-questions {
+    padding: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.quick-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.quick-buttons button {
+    background: #edf2f7;
+    border: 1px solid #cbd5e0;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* سجل التمارين */
+.workout-log {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    padding: 4rem 5%;
+    margin: 2rem auto;
+    border-radius: 20px;
+    max-width: 1200px;
+}
+
+.workout-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.add-workout-btn {
+    grid-column: 1 / -1;
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.workout-history {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.workout-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 0.5rem;
+}
+
+.workout-item:hover {
+    background: #f7fafc;
+}
+
+/* الإنجازات */
+.achievements {
+    background: white;
+    padding: 4rem 5%;
+    margin: 2rem auto;
+    border-radius: 20px;
+    max-width: 1200px;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.achievement-card {
+    background: #f7fafc;
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid #e2e8f0;
+}
+
+.achievement-card.unlocked {
+    border-color: #48bb78;
+    background: #f0fff4;
+}
+
+.achievement-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
